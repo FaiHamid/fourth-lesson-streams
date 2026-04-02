@@ -89,11 +89,11 @@ async function uploadFile() {
 
     <script>
         function downloadByName(route) {
-            const fileName = document.getElementById('fileNameInput').value;
+            const fileName = document.getElementById('fileNameInput').value || 'sample-2mb';
             let queryString = '';
 
             if (fileName) {
-                queryString =  `?filename=${encodeURIComponent(fileName)}`;
+                queryString = `?filename=${encodeURIComponent(fileName)}`;
             }
 
             // редірект на бек з query params
