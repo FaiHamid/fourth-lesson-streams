@@ -1,4 +1,6 @@
 import express from 'express';
+import {uploadFile} from './controllers/file-upload.controller.js'
+import {downloadFile, downloadCompressedFile} from './controllers/file-download.controller.js'
 
 const PORT =  process.env.PORT || 8000;
 
@@ -7,24 +9,11 @@ const app = express();
 
 app.use(express.static('public'));
 
-app.post('/upload', (req, res) => {
-    //...
-    // const writeStream = fs.createWriteStream(filePath);
+app.post('/upload', uploadFile)
 
-    // writeStream.on('finish', () => {
-    //     res.redirect('/');
-    // });
-})
+app.get('/download', downloadFile)
 
-app.get('/download', (req, res) => {
-    //...
-    //     res.redirect('/');
-})
-
-app.get('/download-compression', (req, res) => {
-    // use zlib 
-    //     res.redirect('/');
-})
+app.get('/download-compression', downloadCompressedFile)
 
 
 app.listen(PORT, () => {
