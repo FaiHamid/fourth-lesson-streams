@@ -14,7 +14,7 @@ const createFolderIfMissing = () => {
 export const uploadFile = (req, res) => {
     createFolderIfMissing();
     const fileName = req.headers.filename;
-    const filePath = path.join(path.resolve('public', 'uploads'), fileName);
+    const filePath = path.resolve(process.cwd(), 'public', 'uploads', fileName);
     const writeStream = fs.createWriteStream(filePath);
     req.pipe(writeStream);
     writeStream.on('finish', () => {
